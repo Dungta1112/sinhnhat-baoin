@@ -53,7 +53,7 @@ export const StoryExperience = () => {
       }
     });
 
-    const envelopeParts = containerRef.current?.querySelectorAll('.envelope-part');
+    const envelopeParts = containerRef.current?.querySelectorAll('.envelope-part') || [];
 
     // 1. Envelope parts fade out first
     tl.to(envelopeParts, {
