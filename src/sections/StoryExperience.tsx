@@ -53,12 +53,21 @@ export const StoryExperience = () => {
       }
     });
 
-    // 1. Paper grows out of the envelope (takes first 10% of scroll)
+    const envelopeParts = containerRef.current?.querySelectorAll('.envelope-part');
+
+    // 1. Envelope parts fade out first
+    tl.to(envelopeParts, {
+      opacity: 0,
+      duration: 0.05,
+      ease: "power2.out"
+    }, 0);
+
+    // 2. Paper grows out (but does not expand horizontally to full screen)
     tl.to(letterPaperRef.current, {
-      height: '120vh',
+      height: '110vh',
       duration: 0.1,
       ease: "power2.out"
-    });
+    }, 0);
 
     // 2. Content scrolls up inside the paper (takes remaining 90% of scroll)
     tl.to(letterContentRef.current, {
@@ -139,11 +148,11 @@ export const StoryExperience = () => {
            )}
 
            {/* Envelope Back */}
-           <div className="absolute inset-0 bg-[#ffa6be] rounded-b-xl z-10 shadow-inner"></div>
+           <div className="envelope-part absolute inset-0 bg-[#ffa6be] rounded-b-xl z-10 shadow-inner"></div>
            
            {/* Flap (Animated) */}
            <div 
-             className="absolute top-0 left-0 w-full h-full origin-top transition-all duration-1000 ease-in-out"
+             className="envelope-part absolute top-0 left-0 w-full h-full origin-top transition-all duration-1000 ease-in-out"
              style={{ 
                backgroundColor: '#ffa6be',
                clipPath: 'polygon(0 0, 50% 55%, 100% 0)',
@@ -161,8 +170,8 @@ export const StoryExperience = () => {
            {/* The Paper */}
            <div 
              ref={letterPaperRef}
-             className="absolute bottom-0 w-[94%] bg-[#fffdf8] rounded-t-xl z-20 overflow-hidden shadow-[0_-10px_30px_rgba(0,0,0,0.15)] border border-pink-100"
-             style={{ height: '0px' }} // Animates from 0 to 85vh
+             className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[94%] bg-[#fffdf8] rounded-t-xl z-20 overflow-hidden shadow-[0_-10px_30px_rgba(0,0,0,0.15)] border border-pink-100"
+             style={{ height: '0px' }} // Animates from 0 to 130vh
            >
               <div ref={letterContentRef} className="absolute top-0 left-0 w-full p-4 md:p-12 flex flex-col items-center gap-12 md:gap-24 pt-12 md:pt-16">
                  
@@ -172,7 +181,7 @@ export const StoryExperience = () => {
 
                  {/* Story Content Segments */}
                  {storyContent.map((segment) => (
-                   <div key={segment.id} className="w-full flex flex-col items-center gap-4 md:gap-8 text-center px-2 md:px-8">
+                   <div key={segment.id} className="w-full max-w-3xl mx-auto flex flex-col items-center gap-4 md:gap-8 text-center px-2 md:px-8">
                      {segment.content && (
                        <p className="text-2xl md:text-5xl font-handwriting text-[#ff5c8a] leading-relaxed drop-shadow-sm">
                          {segment.content}
@@ -201,7 +210,7 @@ export const StoryExperience = () => {
 
            {/* Envelope Front */}
            <div 
-             className="absolute inset-0 bg-[#ff8da6] rounded-b-xl z-30 drop-shadow-2xl" 
+             className="envelope-part absolute inset-0 bg-[#ff8da6] rounded-b-xl z-30 drop-shadow-2xl" 
              style={{ clipPath: 'polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%)' }}
            >
               <div className="absolute inset-0 border-t border-white/20"></div>
