@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Quicksand:wght@300..700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary-color: #fff0f3; /* Very Light Pink bg */
+  --secondary-color: #ffb3c6; /* Soft Pink */
+  --tertiary-color: #ff8da6; /* Deeper Pink */
+  --quaternary-color: #ff5c8a; /* Accent Pink */
+  
+  --font-handwriting: 'Dancing Script', cursive;
+  --font-sans: 'Quicksand', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--primary-color);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Utilities for the handwriting font */
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+@keyframes balloonFloat {
+  0% {
+    transform: translateY(110vh) rotate(-5deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(30vh) rotate(5deg);
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(-5deg);
+    opacity: 0;
+  }
+}
+
+.animate-balloon {
+  animation: balloonFloat var(--duration, 15s) ease-in-out infinite;
+}
+
+@keyframes balloonBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+
+.animate-bob {
+  animation: balloonBob var(--duration, 4s) ease-in-out infinite;
+  transform-origin: bottom center;
+}
